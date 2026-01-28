@@ -36,5 +36,24 @@ target 'AuthApp' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Workaround: allow non-modular includes in framework modules which
+    # can otherwise be treated as errors by some Xcode/Clang combos.
+    # This is a low-risk per-target setting and commonly used for RN projects.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+  config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+  # Some pods (Swift-based) may need this to avoid embed issues on older setups
+  config.build_settings['ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES'] = 'NO'
+  # Don't treat warnings as errors inside Pods - helps with different Xcode/clang
+  # versions where RN third-party code may trigger strict warnings.
+  config.build_settings['GCC_TREAT_WARNINGS_AS_ERRORS'] = 'NO'
+  config.build_settings['WARNING_CFLAGS'] = ''
+  # Disable specific Clang warnings which are frequently noisy for RN builds
+  config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
+  config.build_settings['CLANG_WARN_DOCUMENTATION_COMMENTS'] = 'NO'
+  config.build_settings['CLANG_WARN_UNGUARDED_AVAILABILITY'] = 'NO'
+      end
+    end
   end
 end
