@@ -1,3 +1,44 @@
+# AuthApp
+
+A simple React Native authentication example app (Signup / Login / Home). This repository is your local project imported and pushed to https://github.com/harish9542/Authentication.git.
+
+## Requirements
+- Node.js (16+ recommended)
+- npm or Yarn
+- React Native CLI
+- Xcode (macOS) for iOS
+- Android Studio + SDK for Android
+- CocoaPods (for iOS dependencies)
+
+## Setup
+
+1. Install dependencies
+
+   npm install
+
+2. iOS only: install CocoaPods
+
+   cd ios && pod install && cd ..
+
+3. Run the app
+
+- iOS
+
+  npx react-native run-ios
+
+- Android
+
+  npx react-native run-android
+
+4. Tests
+
+   npm test
+
+## Notes
+- Images used by the password input are in `src/Images/eye.png` and `src/Images/hidden.png`.
+- If you use HTTPS pushes and have 2FA enabled on GitHub, configure a personal access token or use an SSH remote.
+
+If you'd like, I can add a CI workflow, a more detailed contributing guide, or a .gitignore update next.
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
